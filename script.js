@@ -101,7 +101,10 @@ function pilotesAvionsDeParis() {
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
-
+  return avions.map((avion) => ({
+    nomAvion: avion.nomAvion,
+    nbVols: vols.filter((vol) => vol.numAvion === avion.numAvion).length,
+  }))
 }
 
 
