@@ -71,7 +71,10 @@ function dureeMoyenneVersParis() {
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
-
+  return pilotes.map((pilote) => ({
+    nomPil: pilote.nomPil,
+    nbVols: vols.filter((vol) => vol.numPil === pilote.numPil).length,
+  }))
 }
 
 
